@@ -29,6 +29,8 @@ Fork Club separates **what is said** from **what is shown**.
 
 So the same thread can be hidden in one club, folded in another, and fully visible in a third, and everyone can see which lens did what, and why.
 
+[![Fork Club web app: one commons, three lenses](docs/screenshot-home.png)](https://successaje.github.io/forkclub/)
+
 | Hidden in the original club, never deleted | Fully visible in a fork |
 | --- | --- |
 | ![Hidden post with reason and where it is still shown](docs/screenshot-hidden.png) | ![The same thread in the unfiltered fork](docs/screenshot-fork.png) |
