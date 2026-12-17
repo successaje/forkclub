@@ -262,6 +262,8 @@ const ICONS = {
   back: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>',
   tag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1"/></svg>',
   undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg>',
+  stack: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>',
   pin: '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M16 3l5 5-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"/></svg>',
 };
 
@@ -298,6 +300,7 @@ async function viewHome() {
   const [home, gov] = await Promise.all([api("home"), api("gov").catch(() => [])]);
   const cards = home.active.map((c) => `
     <a class="card" href="${clubHash(c.id)}">
+      <span class="go">${ICONS.arrow}</span>
       ${cardTitle(c)}
       <span class="tags">
         <span class="chip">${plural(c.threads, "thread", "threads")}</span>
@@ -317,30 +320,58 @@ async function viewHome() {
     </a>`).join("");
   app.innerHTML = `
     <section class="hero">
-      <span class="eyebrow">Moderation you can fork · on Gno.land</span>
-      <h1>Fork the moderators. Keep the conversation.</h1>
-      <p class="lead">Posts live permanently on chain. A club is only a lens over them: moderators, labels and a policy written in readable Go.
-      Disagree with the rules? Fork the club in one transaction and keep every post.</p>
-      <div class="actions">
-        <a class="btn primary" href="#/new">${ICONS.plus} Start a club</a>
-        <a class="btn ghost" href="#/gov">Discuss a GovDAO proposal</a>
+      <div class="hero-copy">
+        <span class="eyebrow"><b>LIVE</b> Forkable moderation on Gno.land</span>
+        <h1>Fork the moderators.<br><span class="grad-text">Keep the conversation.</span></h1>
+        <p class="lead">Every post lives permanently on chain. A club is just a lens over them, with its own moderators and rules written in readable Go.
+        Disagree? Fork the club in one transaction and keep every post, every reply, every person.</p>
+        <div class="actions">
+          <a class="btn primary" href="#/new">${ICONS.plus} Start a club</a>
+          <a class="btn ghost" href="#/gov">Debate a GovDAO proposal</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>${esc(home.posts)}</b><span>posts, never deleted</span></div>
+          <div class="stat"><b>${home.active.length}</b><span>conversations</span></div>
+          <div class="stat"><b>${home.recentForks.length}</b><span>forks</span></div>
+        </div>
       </div>
-      <div class="stats">
-        <div class="stat"><b>${esc(home.posts)}</b><span>posts in the commons</span></div>
-        <div class="stat"><b>${home.active.length}</b><span>active conversations</span></div>
-        <div class="stat"><b>${home.recentForks.length}</b><span>recent forks</span></div>
-      </div>
+      ${heroViz()}
     </section>
     <div class="steps">
-      <div class="step"><span class="n">01</span><h3>Posts are permanent</h3><p>Every post lands in one shared commons. Authors can retract; nobody can delete.</p></div>
-      <div class="step"><span class="n">02</span><h3>Clubs are lenses</h3><p>A club's moderators and policy decide what to show, never what exists.</p></div>
-      <div class="step"><span class="n">03</span><h3>Fork the rules</h3><p>Fork any club: same posts, past and future, under rules you choose.</p></div>
+      <div class="step"><span class="n">01</span><span class="ic">${ICONS.stack}</span><h3>Posts are permanent</h3><p>Everything lands in one shared commons on chain. Authors can retract. Nobody can delete.</p></div>
+      <div class="step"><span class="n">02</span><span class="ic">${ICONS.eye}</span><h3>Clubs are lenses</h3><p>A club's moderators and policy decide what to show, never what exists. Every call is in a public log.</p></div>
+      <div class="step"><span class="n">03</span><span class="ic">${ICONS.fork}</span><h3>Fork the rules</h3><p>One transaction gives you the same posts, past and future, under rules you choose.</p></div>
     </div>
     <h2>Active conversations</h2>
     ${cards ? `<div class="grid">${cards}</div>` : empty(`Nothing yet. <a href="#/new">Start the first club</a>.`)}
     <div class="cols">
       <section><h2>Recent forks</h2>${forks}</section>
       <section><h2>GovDAO proposals</h2>${props ? `<div class="list">${props}</div>` : empty("GovDAO is not available on this chain.")}</section>
+    </div>`;
+}
+
+// heroViz illustrates the idea: one commons feeding three lenses that
+// show the same post differently. It is a diagram, not live data.
+function heroViz() {
+  const dot = (g) => `<i style="background:${g}"></i>`;
+  return `
+    <div class="viz" aria-hidden="true">
+      <svg class="wires" viewBox="0 0 100 92" preserveAspectRatio="none">
+        <defs><linearGradient id="wireGrad" x1="0" x2="1"><stop offset="0" stop-color="#6f86ff"/><stop offset="1" stop-color="#a46bff"/></linearGradient></defs>
+        <path class="wire" d="M38 46 C 46 46, 46 11, 54 11"/>
+        <path class="wire" d="M38 46 L 54 44"/>
+        <path class="wire" d="M38 46 C 46 46, 46 77, 54 77"/>
+      </svg>
+      <div class="node commons">
+        <div class="lbl"><span>THE COMMONS</span><span>∞</span></div>
+        <div class="p">${dot("linear-gradient(135deg,#ff9a76,#d4a017)")}Welcome, builders!</div>
+        <div class="p">${dot("linear-gradient(135deg,#46e0a3,#13a26b)")}My chess realm…</div>
+        <div class="p hot">${dot("linear-gradient(135deg,#ff9a76,#d4a017)")}GNOT price thread</div>
+        <div class="p">${dot("linear-gradient(135deg,#6aa8ff,#5d74ff)")}Gas tip + link</div>
+      </div>
+      <div class="node lens-node l1"><h4>Original club <small>open</small></h4><div class="v hide">${ICONS.eyeOff} Price thread hidden</div></div>
+      <div class="node lens-node l2"><h4>Fork: strict <small>no-links</small></h4><div class="v fold">${ICONS.fold} Link post folded</div></div>
+      <div class="node lens-node l3"><h4>Fork: unfiltered <small>open</small></h4><div class="v show">${ICONS.eye} Everything shown</div></div>
     </div>`;
 }
 
