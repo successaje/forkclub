@@ -1,10 +1,54 @@
-# Fork Club
+<p align="center"><img src="docs/logo.png" width="96" alt="Fork Club logo"></p>
 
-Communities on Gno.land where anyone can fork the moderators without losing the conversation.
+<h1 align="center">Fork Club</h1>
 
-Posts live in one permanent **commons** and are never deleted. A **club** is a lens over a conversation: moderators, labels, and a policy written in readable Go. Anyone can fork a club in one transaction. The fork sees every post, past and future, and changes only the rules. Posts written in a fork reach the original too, unless its rules hide them.
+<p align="center"><b>Fork the moderators. Keep the conversation.</b><br>
+Forkable moderation for communities on Gno.land.</p>
 
-Any path or ID can have a discussion: a GovDAO proposal, a package, your own realm. Other realms embed a discussion with one function call.
+<p align="center">
+<a href="https://youtu.be/_DM7u1sS4Qw">▶ Demo video</a> ·
+<a href="https://gno.land/r/g19d0542l4vx60axmj5yhune5u2a7tcqaja0ak97/forkclub/v1">Mainnet</a> ·
+<a href="https://onyx.testnets.gno.land/r/g19d0542l4vx60axmj5yhune5u2a7tcqaja0ak97/forkclub/v1">Onyx testnet</a> ·
+<a href="https://dorahacks.io/build/55211">DoraHacks</a>
+</p>
+
+[![Fork Club demo video](docs/demo-thumbnail.jpg)](https://youtu.be/_DM7u1sS4Qw)
+
+## The problem
+
+Every online community has rules, and someone decides what you get to see. When you disagree with the moderators, your only real option is to leave. And when you leave, you lose everything: your posts, your history, your people. Communities split, and the conversation dies with the split.
+
+## The idea
+
+Fork Club separates **what is said** from **what is shown**.
+
+- Posts live in one permanent **commons** on Gno.land and are never deleted.
+- A **club** is a lens over that conversation: its own moderators, labels, and a policy written in readable Go.
+- Anyone can **fork a club in one transaction**. The fork sees every post, past and future, and changes only the rules. Posts written in a fork reach the original too, unless its rules hide them.
+
+So the same thread can be hidden in one club, folded in another, and fully visible in a third, and everyone can see which lens did what, and why.
+
+| Hidden in the original club, never deleted | Fully visible in a fork |
+| --- | --- |
+| ![Hidden post with reason and where it is still shown](docs/screenshot-hidden.png) | ![The same thread in the unfiltered fork](docs/screenshot-fork.png) |
+
+## Use cases
+
+- **DAO governance.** Every GovDAO proposal gets a permanent debate page. Voters pick whose moderation they trust.
+- **Comments for any realm.** Apps embed a discussion with one call to `forkclub.Embed`: packages, games, launches.
+- **Communities that split.** When moderators go rogue, fork the club and keep the whole history.
+- **Anti-spam you choose.** min-age, named-only, allowlists, no-links, or your own policy package.
+- **Accountable moderation.** Every label lands in a public log; hidden posts show the reason and where they are still visible.
+
+## Live on Gno.land mainnet
+
+Deployed under `g19d0542l4vx60axmj5yhune5u2a7tcqaja0ak97` on `gnoland-1` (packages go live once the Gno.land approval oracle enables them):
+
+| What | Link |
+| --- | --- |
+| Fork Club (the lens) | https://gno.land/r/g19d0542l4vx60axmj5yhune5u2a7tcqaja0ak97/forkclub/v1 |
+| Realm path | `gno.land/r/g19d0542l4vx60axmj5yhune5u2a7tcqaja0ak97/forkclub/v1` |
+| GovDAO proposal discussions | https://gno.land/r/g19d0542l4vx60axmj5yhune5u2a7tcqaja0ak97/forkclub/v1:gov |
 
 ## Live on the Onyx testnet
 

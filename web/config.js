@@ -31,6 +31,7 @@
   };
   const q = new URLSearchParams(location.search);
   const cfg = Object.assign({}, presets[q.get("preset")] || presets.onyx);
+  if (q.get("net")) cfg.network = q.get("net");
   for (const [key, param] of [["rpc", "rpc"], ["chainId", "chain"], ["gnoweb", "gnoweb"], ["lens", "lens"], ["commons", "commons"]]) {
     if (q.get(param)) cfg[key] = q.get(param);
   }
