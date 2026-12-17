@@ -32,6 +32,20 @@ So the same thread can be hidden in one club, folded in another, and fully visib
 | --- | --- |
 | ![Hidden post with reason and where it is still shown](docs/screenshot-hidden.png) | ![The same thread in the unfiltered fork](docs/screenshot-fork.png) |
 
+## Try it in 2 minutes
+
+Everything below is live on the Onyx testnet with demo data, and renders straight from the chain in gnoweb. No wallet needed to look around.
+
+1. **[Open the club](https://onyx.testnets.gno.land/r/g19d0542l4vx60axmj5yhune5u2a7tcqaja0ak97/forkclub/v1:c/gno-builders)**: Gno Builders, with a pinned welcome post.
+2. **[See a hidden post](https://onyx.testnets.gno.land/r/g19d0542l4vx60axmj5yhune5u2a7tcqaja0ak97/forkclub/v1:c/gno-builders/t/3)**: the moderators hid a price thread. It is marked, with the reason, and never deleted.
+3. **[Read the public moderation log](https://onyx.testnets.gno.land/r/g19d0542l4vx60axmj5yhune5u2a7tcqaja0ak97/forkclub/v1:c/gno-builders/log)**: every pin and hide, with who did it and why.
+4. **[See a fork with different rules](https://onyx.testnets.gno.land/r/g19d0542l4vx60axmj5yhune5u2a7tcqaja0ak97/forkclub/v1:c/builders-strict/t/4)**: "Builders, strict links" forked the club and switched to the `no-links` policy, so a post with a link is folded there and shown normally in the original.
+5. **[Read the policy code](https://onyx.testnets.gno.land/p/g19d0542l4vx60axmj5yhune5u2a7tcqaja0ak97/forkclub/policy/v0$source&file=builtin.gno)**: policies are plain Go functions.
+6. **[Open a GovDAO proposal debate](https://onyx.testnets.gno.land/r/g19d0542l4vx60axmj5yhune5u2a7tcqaja0ak97/forkclub/v1:gov)**: any proposal gets a permanent discussion.
+7. **[See the embed](https://onyx.testnets.gno.land/r/g19d0542l4vx60axmj5yhune5u2a7tcqaja0ak97/forkclub/examples/tavern/v0)**: another realm adds a discussion with one function call.
+
+To post, reply, label or fork, connect Adena (see [Web app](#web-app)) or use the gnoweb forms on each page.
+
 ## Use cases
 
 - **DAO governance.** Every GovDAO proposal gets a permanent debate page. Voters pick whose moderation they trust.
