@@ -321,8 +321,8 @@ async function viewHome() {
   app.innerHTML = `
     <section class="hero">
       <div class="hero-copy">
-        <span class="eyebrow"><b>LIVE</b> Forkable moderation on Gno.land</span>
-        <h1>Fork the moderators.<br><span class="grad-text">Keep the conversation.</span></h1>
+        <span class="eyebrow"><b>LIVE</b> Forkable moderation // Gno.land</span>
+        <h1>Fork the moderators. <span class="accent-text">Keep the conversation.<span class="cursor"></span></span></h1>
         <p class="lead">Every post lives permanently on chain. A club is just a lens over them, with its own moderators and rules written in readable Go.
         Disagree? Fork the club in one transaction and keep every post, every reply, every person.</p>
         <div class="actions">
@@ -356,22 +356,21 @@ function heroViz() {
   const dot = (g) => `<i style="background:${g}"></i>`;
   return `
     <div class="viz" aria-hidden="true">
-      <svg class="wires" viewBox="0 0 100 92" preserveAspectRatio="none">
-        <defs><linearGradient id="wireGrad" x1="0" x2="1"><stop offset="0" stop-color="#6f86ff"/><stop offset="1" stop-color="#a46bff"/></linearGradient></defs>
-        <path class="wire" d="M38 46 C 46 46, 46 11, 54 11"/>
-        <path class="wire" d="M38 46 L 54 44"/>
-        <path class="wire" d="M38 46 C 46 46, 46 77, 54 77"/>
+      <svg class="wires" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path class="wire" d="M42 50 H48 V22 H54"/>
+        <path class="wire" d="M42 50 H54"/>
+        <path class="wire" d="M42 50 H48 V78 H54"/>
       </svg>
       <div class="node commons">
-        <div class="lbl"><span>THE COMMONS</span><span>∞</span></div>
+        <div class="lbl"><span>COMMONS</span><span>PERMANENT</span></div>
         <div class="p">${dot("linear-gradient(135deg,#ff9a76,#d4a017)")}Welcome, builders!</div>
         <div class="p">${dot("linear-gradient(135deg,#46e0a3,#13a26b)")}My chess realm…</div>
         <div class="p hot">${dot("linear-gradient(135deg,#ff9a76,#d4a017)")}GNOT price thread</div>
         <div class="p">${dot("linear-gradient(135deg,#6aa8ff,#5d74ff)")}Gas tip + link</div>
       </div>
-      <div class="node lens-node l1"><h4>Original club <small>open</small></h4><div class="v hide">${ICONS.eyeOff} Price thread hidden</div></div>
-      <div class="node lens-node l2"><h4>Fork: strict <small>no-links</small></h4><div class="v fold">${ICONS.fold} Link post folded</div></div>
-      <div class="node lens-node l3"><h4>Fork: unfiltered <small>open</small></h4><div class="v show">${ICONS.eye} Everything shown</div></div>
+      <div class="node lens-node l1"><h4>Original <small>open</small></h4><div class="v hide">${ICONS.eyeOff} Price thread hidden</div></div>
+      <div class="node lens-node l2"><h4>Fork A <small>no-links</small></h4><div class="v fold">${ICONS.fold} Link post folded</div></div>
+      <div class="node lens-node l3"><h4>Fork B <small>open</small></h4><div class="v show">${ICONS.eye} Everything shown</div></div>
     </div>`;
 }
 
