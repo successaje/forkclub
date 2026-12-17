@@ -7,6 +7,7 @@ Forkable moderation for communities on Gno.land.</p>
 
 <p align="center">
 <a href="https://youtu.be/_DM7u1sS4Qw">▶ Demo video</a> ·
+<a href="https://successaje.github.io/forkclub/">Web app</a> ·
 <a href="https://gno.land/r/g19d0542l4vx60axmj5yhune5u2a7tcqaja0ak97/forkclub/v1">Mainnet</a> ·
 <a href="https://onyx.testnets.gno.land/r/g19d0542l4vx60axmj5yhune5u2a7tcqaja0ak97/forkclub/v1">Onyx testnet</a> ·
 <a href="https://dorahacks.io/build/55211">DoraHacks</a>
@@ -34,7 +35,7 @@ So the same thread can be hidden in one club, folded in another, and fully visib
 
 ## Try it in 2 minutes
 
-Everything below is live on the Onyx testnet with demo data, and renders straight from the chain in gnoweb. No wallet needed to look around.
+Everything below is live on the Onyx testnet with demo data, and renders straight from the chain in gnoweb. No wallet needed to look around. Prefer a polished UI? The same data is in the **[web app](https://successaje.github.io/forkclub/)**, which reads the chain directly with no backend.
 
 1. **[Open the club](https://onyx.testnets.gno.land/r/g19d0542l4vx60axmj5yhune5u2a7tcqaja0ak97/forkclub/v1:c/gno-builders)**: Gno Builders, with a pinned welcome post.
 2. **[See a hidden post](https://onyx.testnets.gno.land/r/g19d0542l4vx60axmj5yhune5u2a7tcqaja0ak97/forkclub/v1:c/gno-builders/t/3)**: the moderators hid a price thread. It is marked, with the reason, and never deleted.
